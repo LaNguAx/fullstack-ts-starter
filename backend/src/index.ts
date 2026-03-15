@@ -28,16 +28,17 @@ app.use(express.json());
 // extended: true means that the parser will support nested objects and arrays
 app.use(express.urlencoded({ extended: true }));
 
-// create a new route that returns a JSON object with a key of ok and a value of true
-app.get('/health', (_req, res) => {
+const apiRouter = express.Router();
+
+apiRouter.get('/health', (_req, res) => {
   res.json({ ok: true });
 });
 
-// initialize routers
-app.use('/users', usersRouter);
-app.use('/posts', postsRouter);
+apiRouter.use('/users', usersRouter);
+apiRouter.use('/posts', postsRouter);
 
-// if the route is not found, return a 404 error
+app.use('/api', apiRouter);
+
 app.use((_req, res) => res.status(404).json({ error: 'Not found' }));
 
 // error handler (must be last)
