@@ -3,6 +3,7 @@ import { SlidingNumber } from '@/shadcn/registeries/animate-ui/primitives/texts/
 // import { useSockets } from '@/sockets/useSockets';
 // import { useSocketStatuses } from '@/sockets/useSocketStatuses';
 import { useLazyGetPokemonByNameQuery } from '@/store/apis/pokemon.api';
+import { useLazyListUsersQuery } from '@/store/apis/users.api';
 import { useAppSelector } from '@/store/hooks';
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -13,12 +14,15 @@ export function Home() {
   const [search, setSearch] = useState('');
 
   const [getPokemon, { data, isLoading, error }] = useLazyGetPokemonByNameQuery();
-
-  // const { sockets, getSocket } = useSockets();
-  // const { statuses, getStatus } = useSocketStatuses();
+  const [getUsers, { data: users, isLoading: isLoadingUsers, error: usersError }] =
+    useLazyListUsersQuery();
 
   function onFindPokemon() {
     void getPokemon(search);
+  }
+
+  function onGetUsers() {
+    void getUsers();
   }
 
   return (
@@ -37,6 +41,20 @@ export function Home() {
       {isLoading && <div>Loading...</div>}
       {error && <div>Error: {JSON.stringify(error, null, 2)}</div>}
       <div>{JSON.stringify(data, null, 2)}</div>
+      <Button variant="outline" disabled={isLoadingUsers} onClick={onGetUsers}>
+        Get All Users
+      </Button>
+      {isLoadingUsers && <div>Loading users...</div>}
+      {usersError && <div>Error: {JSON.stringify(usersError, null, 2)}</div>}
+      {users && (
+        <ul>
+          {users.map((user) => (
+            <li key={user._id}>
+              {user.name} — {user.email}
+            </li>
+          ))}
+        </ul>
+      )}
       <Link to="/not-found">Not Found</Link>
     </div>
   );
