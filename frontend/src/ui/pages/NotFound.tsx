@@ -1,6 +1,6 @@
-import { useSockets } from '@/sockets/useSockets';
+// import { useSockets } from '@/sockets/useSockets';
 import { useAppSelector } from '@/store/hooks';
-import { useEffect } from 'react';
+// import { useEffect } from 'react';
 import { Link } from 'react-router';
 
 export function NotFound() {

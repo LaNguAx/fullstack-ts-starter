@@ -1,7 +1,7 @@
 import { Button } from '@/shadcn/components/ui/button';
 import { SlidingNumber } from '@/shadcn/registeries/animate-ui/primitives/texts/sliding-number';
-import { useSockets } from '@/sockets/useSockets';
-import { useSocketStatuses } from '@/sockets/useSocketStatuses';
+// import { useSockets } from '@/sockets/useSockets';
+// import { useSocketStatuses } from '@/sockets/useSocketStatuses';
 import { useLazyGetPokemonByNameQuery } from '@/store/apis/pokemon.api';
 import { useAppSelector } from '@/store/hooks';
 import { useState } from 'react';
@@ -14,7 +14,7 @@ export function Home() {
 
   const [getPokemon, { data, isLoading, error }] = useLazyGetPokemonByNameQuery();
 
-  const { sockets, getSocket } = useSockets();
+  // const { sockets, getSocket } = useSockets();
   // const { statuses, getStatus } = useSocketStatuses();
 
   function onFindPokemon() {
