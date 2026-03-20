@@ -53,7 +53,7 @@ function ChartContainer({
         data-slot="chart"
         data-chart={chartId}
         className={cn(
-          "tw-:[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground tw-:[&_.recharts-cartesian-grid_line[stroke=#ccc]]:stroke-border/50 tw-:[&_.recharts-curve.recharts-tooltip-cursor]:stroke-border tw-:[&_.recharts-polar-grid_[stroke=#ccc]]:stroke-border tw-:[&_.recharts-radial-bar-background-sector]:fill-muted tw-:[&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted tw-:[&_.recharts-reference-line_[stroke=#ccc]]:stroke-border tw-:flex tw-:aspect-video tw-:justify-center tw-:text-xs tw-:[&_.recharts-dot[stroke=#fff]]:stroke-transparent tw-:[&_.recharts-layer]:outline-hidden tw-:[&_.recharts-sector]:outline-hidden tw-:[&_.recharts-sector[stroke=#fff]]:stroke-transparent tw-:[&_.recharts-surface]:outline-hidden",
+          "tw-:flex tw-:aspect-video tw-:justify-center tw-:text-xs tw-:[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground tw-:[&_.recharts-cartesian-grid_line[stroke=#ccc]]:stroke-border/50 tw-:[&_.recharts-curve.recharts-tooltip-cursor]:stroke-border tw-:[&_.recharts-dot[stroke=#fff]]:stroke-transparent tw-:[&_.recharts-layer]:outline-hidden tw-:[&_.recharts-polar-grid_[stroke=#ccc]]:stroke-border tw-:[&_.recharts-radial-bar-background-sector]:fill-muted tw-:[&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted tw-:[&_.recharts-reference-line_[stroke=#ccc]]:stroke-border tw-:[&_.recharts-sector]:outline-hidden tw-:[&_.recharts-sector[stroke=#fff]]:stroke-transparent tw-:[&_.recharts-surface]:outline-hidden",
           className
         )}
         {...props}
@@ -171,7 +171,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "tw-:border-border/50 tw-:bg-background tw-:grid tw-:min-w-[8rem] tw-:items-start tw-:gap-1.5 tw-:rounded-lg tw-:border tw-:px-2.5 tw-:py-1.5 tw-:text-xs tw-:shadow-xl",
+        "tw-:grid tw-:min-w-[8rem] tw-:items-start tw-:gap-1.5 tw-:rounded-lg tw-:border tw-:border-border/50 tw-:bg-background tw-:px-2.5 tw-:py-1.5 tw-:text-xs tw-:shadow-xl",
         className
       )}
     >
@@ -188,7 +188,7 @@ function ChartTooltipContent({
               <div
                 key={item.dataKey}
                 className={cn(
-                  "tw-:[&>svg]:text-muted-foreground tw-:flex tw-:w-full tw-:flex-wrap tw-:items-stretch tw-:gap-2 tw-:[&>svg]:h-2.5 tw-:[&>svg]:w-2.5",
+                  "tw-:flex tw-:w-full tw-:flex-wrap tw-:items-stretch tw-:gap-2 tw-:[&>svg]:h-2.5 tw-:[&>svg]:w-2.5 tw-:[&>svg]:text-muted-foreground",
                   indicator === "dot" && "tw-:items-center"
                 )}
               >
@@ -233,7 +233,7 @@ function ChartTooltipContent({
                         </span>
                       </div>
                       {item.value && (
-                        <span className="tw-:text-foreground tw-:font-mono tw-:font-medium tw-:tabular-nums">
+                        <span className="tw-:font-mono tw-:font-medium tw-:text-foreground tw-:tabular-nums">
                           {item.value.toLocaleString()}
                         </span>
                       )}
@@ -285,7 +285,7 @@ function ChartLegendContent({
             <div
               key={item.value}
               className={cn(
-                "tw-:[&>svg]:text-muted-foreground tw-:flex tw-:items-center tw-:gap-1.5 tw-:[&>svg]:h-3 tw-:[&>svg]:w-3"
+                "tw-:flex tw-:items-center tw-:gap-1.5 tw-:[&>svg]:h-3 tw-:[&>svg]:w-3 tw-:[&>svg]:text-muted-foreground"
               )}
             >
               {itemConfig?.icon && !hideIcon ? (
